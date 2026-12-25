@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#a82e69">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="الدعاء إلى الخير">
+<title>الدعاء إلى الخير | منصة تعليمية</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<style>
+:root{--pink:#e85d9e;--pink2:#fff0f7;--deep:#a82e69;--ink:#342633;--muted:#786b75;--white:#fff;--line:#f2d8e6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#fffafd;color:var(--ink);padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+header{background:white;position:sticky;top:0;z-index:10;box-shadow:0 3px 18px #8d47751a}
+.top{max-width:1150px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:21px;font-weight:800;color:var(--deep);white-space:nowrap;cursor:pointer;display:flex;align-items:center}
+.logo span{display:inline-grid;place-items:center;background:var(--pink2);width:38px;height:38px;border-radius:13px;margin-inline-end:8px}
+.search{flex:1;min-width:190px;display:flex}
+.search input{
+  width:100%;border:1px solid var(--line);padding:11px 12px;font:inherit;outline:none;background:#fff;
+  border-start-start-radius:12px;border-end-start-radius:12px;border-start-end-radius:0;border-end-end-radius:0
+}
+.search button{
+  border:0;background:var(--pink);color:white;padding:0 18px;cursor:pointer;
+  border-start-end-radius:12px;border-end-end-radius:12px;border-start-start-radius:0;border-end-start-radius:0
+}
+button,.btn{font:inherit;cursor:pointer}
+.top-actions{display:flex;gap:8px;align-items:center}
+.lang{border:1px solid var(--line);background:white;border-radius:10px;padding:10px 13px;color:var(--deep)}
+nav.top-nav{border-top:1px solid #f8e8f0;max-width:1150px;margin:auto;padding:8px 18px;display:flex;gap:8px;overflow:auto}
+nav.top-nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:9px;white-space:nowrap;font-size:14px}
+nav.top-nav a:hover{background:var(--pink2);color:var(--deep)}
+main{max-width:1150px;margin:24px auto;padding:0 18px}
+.hero{background:linear-gradient(120deg,#fff0f7,#fff 65%,#ffe1ef);border:1px solid var(--line);border-radius:25px;padding:38px;display:flex;justify-content:space-between;align-items:center;gap:20px;overflow:hidden}
+.hero h1{font-size:clamp(26px,4vw,40px);margin:10px 0 12px;color:var(--deep)}
+.hero p{color:var(--muted);line-height:1.9;max-width:600px;margin:0 0 20px}
+.hero-art{font-size:86px;background:#fff;border-radius:30px;padding:18px;box-shadow:0 12px 35px #a82e6918}
+.btn{display:inline-block;background:var(--pink);color:white;border:0;border-radius:12px;padding:11px 18px;text-decoration:none;transition:.16s}
+.btn:hover{background:var(--deep)}
+.btn.secondary{background:white;color:var(--deep);border:1px solid var(--line)}
+.btn.secondary:hover{background:var(--pink2)}
+.section{margin-top:38px;scroll-margin-top:145px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}
+.section h2{font-size:24px;color:var(--deep);margin:0 0 6px}
+.sub{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:17px}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 7px 24px #a82e6909}
+.price{font-size:32px;font-weight:800;color:var(--deep);margin:13px 0}
+.price small{font-size:14px;color:var(--muted);font-weight:400}
+.badge{display:inline-block;background:var(--pink2);color:var(--deep);padding:6px 11px;border-radius:30px;font-size:12px}
+input,select,textarea{font:inherit}
+.field{display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:8px 0 13px;background:white;outline:none}
+.field:focus{border-color:var(--pink)}
+label{font-size:14px;color:var(--muted)}
+.notice{background:#fff7fb;border:1px dashed #e9a8c9;padding:12px;border-radius:12px;color:#83516c;font-size:13px;line-height:1.7;margin-top:12px}
+.member-card{background:linear-gradient(135deg,#fff0f7,#fff);border:2px solid var(--pink);border-radius:18px;padding:20px;margin-top:14px}
+.member-code{font-size:26px;font-weight:800;letter-spacing:2px;color:var(--deep);background:#fff;border:1px dashed var(--pink);padding:12px 16px;border-radius:12px;text-align:center;margin:12px 0;direction:ltr}
+.member-actions{display:flex;gap:10px;flex-wrap:wrap}
+.video-thumb{height:130px;border-radius:13px;background:linear-gradient(135deg,#f9c8df,#fceaf3);display:grid;place-items:center;font-size:43px;margin-bottom:14px}
+.card h3{margin:8px 0}
+.card p{color:var(--muted);line-height:1.7;font-size:14px}
+.live-dot{display:inline-block;width:8px;height:8px;background:#e33e66;border-radius:50%;margin-inline-end:6px}
+.modal-bg{position:fixed;inset:0;background:#2a102080;backdrop-filter:blur(5px);z-index:30;display:grid;place-items:center;padding:16px}
+.modal{background:#fff;border:1px solid var(--line);border-radius:20px;max-width:480px;width:100%;padding:22px;position:relative;box-shadow:0 18px 45px #34263333}
+.modal-close{position:absolute;top:14px;inset-inline-end:14px}
+.bottom-nav{
+  display:none;position:fixed;bottom:0;inset-inline:0;z-index:20;background:#fffffffa;backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom));justify-content:space-around
+}
+.bottom-nav a{color:var(--muted);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;padding:4px 8px}
+.bottom-nav a:active,.bottom-nav a:hover{color:var(--deep)}
+footer{text-align:center;padding:30px 20px;color:var(--muted);margin-top:45px;border-top:1px solid var(--line)}
+.hidden{display:none!important}
+@media(max-width:650px){
+  nav.top-nav{display:none}
+  .bottom-nav{display:flex}
+  .hero{padding:26px;flex-direction:column-reverse;align-items:flex-start}
+  .hero-art{font-size:58px}
+  .top{gap:10px}
+  .logo{font-size:18px;flex:1}
+  .search{order:3;flex-basis:100%}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="logo" id="logoBtn"><span>🌸</span><b data-ar="الدعاء إلى الخير" data-en="Du'a to Goodness">الدعاء إلى الخير</b></div>
+    <form class="search" id="searchForm">
+      <input id="searchInput" placeholder="ابحث عن حصة أو فيديو مسجل..." data-placeholder-ar="ابحث عن حصة أو فيديو مسجل..." data-placeholder-en="Search lessons or recorded videos...">
+      <button type="submit" data-ar="بحث" data-en="Search">بحث</button>
+    </form>
+    <div class="top-actions">
+      <button class="btn secondary hidden" id="installBtn" data-ar="📲 تثبيت" data-en="📲 Install">📲 تثبيت</button>
+      <button class="lang" id="langBtn">English</button>
+    </div>
+  </div>
+  <nav class="top-nav">
+    <a href="#subscribe" data-ar="الاشتراك الشهري" data-en="Monthly subscription">الاشتراك الشهري</a>
+    <a href="#login" data-ar="تسجيل الدخول" data-en="Member login">تسجيل الدخول</a>
+    <a href="#recorded" data-ar="الفيديوهات المسجلة" data-en="Recorded videos">الفيديوهات المسجلة</a>
+    <a href="#live" data-ar="الحصص المباشرة" data-en="Live lessons">الحصص المباشرة</a>
+    <a href="#support" data-ar="الدعم" data-en="Support">الدعم</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <span class="badge" data-ar="منصة تعليمية" data-en="Learning platform">منصة تعليمية</span>
+      <h1 data-ar="رحلتك إلى العلم تبدأ من هنا" data-en="Your learning journey starts here">رحلتك إلى العلم تبدأ من هنا</h1>
+      <p data-ar="مرحبًا بك في منصة الدعاء إلى الخير. تعلّم في أي وقت من خلال دروس مسجلة، وشارك في حصص مباشرة مع الأستاذ، وتواصل معنا عند الحاجة." data-en="Welcome to Du'a to Goodness. Learn anytime with recorded lessons, join live classes with the teacher, and contact our support team whenever you need help.">مرحبًا بك في منصة الدعاء إلى الخير. تعلّم في أي وقت من خلال دروس مسجلة، وشارك في حصص مباشرة مع الأستاذ، وتواصل معنا عند الحاجة.</p>
+      <a class="btn" href="#subscribe" data-ar="ابدأ الاشتراك" data-en="Get started">ابدأ الاشتراك</a>
+      <a class="btn secondary" href="#recorded" data-ar="استكشف الدروس" data-en="Explore lessons">استكشف الدروس</a>
+    </div>
+    <div class="hero-art">📚</div>
+  </section>
+
+  <section class="section" id="subscribe">
+    <div class="section-head">
+      <div>
+        <h2 data-ar="١. الاشتراك الشهري" data-en="1. Monthly subscription">١. الاشتراك الشهري</h2>
+        <div class="sub" data-ar="اختر العملة المناسبة. الاشتراك شهري ويتجدد كل شهر." data-en="Choose your currency. Subscription is monthly and renews every month.">اختر العملة المناسبة. الاشتراك شهري ويتجدد كل شهر.</div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <span class="badge" data-ar="العملة السعودية" data-en="Saudi currency">العملة السعودية</span>
+        <div class="price">50 <small><span data-ar="ر.س" data-en="SAR">ر.س</span> / <span data-ar="شهريًا" data-en="month">شهريًا</span></small></div>
+        <p data-ar="وصول إلى المحتوى التعليمي والحصص المباشرة طوال مدة الاشتراك." data-en="Access to learning content and live lessons during your subscription.">وصول إلى المحتوى التعليمي والحصص المباشرة طوال مدة الاشتراك.</p>
+        <button class="btn subscribeBtn" data-currency="SAR" data-ar="اشترك الآن" data-en="Subscribe now">اشترك الآن</button>
+      </div>
+      <div class="card">
+        <span class="badge" data-ar="العملة المصرية" data-en="Egyptian currency">العملة المصرية</span>
+        <div class="price">250 <small><span data-ar="ج.م" data-en="EGP">ج.م</span> / <span data-ar="شهريًا" data-en="month">شهريًا</span></small></div>
+        <p data-ar="وصول إلى المحتوى التعليمي والحصص المباشرة طوال مدة الاشتراك." data-en="Access to learning content and live lessons during your subscription.">وصول إلى المحتوى التعليمي والحصص المباشرة طوال مدة الاشتراك.</p>
+        <button class="btn subscribeBtn" data-currency="EGP" data-ar="اشترك الآن" data-en="Subscribe now">اشترك الآن</button>
+      </div>
+    </div>
+    <div id="subMsg" class="notice hidden"></div>
+    <div class="notice" data-ar="هذه نسخة تجريبية: أزرار الاشتراك لا تخصم أموالًا ولا تنشئ دفعة حقيقية. يلزم ربط بوابة دفع قبل الإطلاق." data-en="Demo only: subscription buttons do not charge money or create real payments. A payment gateway must be connected before launch.">هذه نسخة تجريبية: أزرار الاشتراك لا تخصم أموالًا ولا تنشئ دفعة حقيقية. يلزم ربط بوابة دفع قبل الإطلاق.</div>
+  </section>
+
+  <section class="section" id="login">
+    <div class="section-head">
+      <div>
+        <h2 data-ar="٢. تسجيل الدخول بعد الاشتراك" data-en="2. Member login">٢. تسجيل الدخول بعد الاشتراك</h2>
+        <div class="sub" data-ar="أدخل رقم العضوية الذي تحصل عليه بعد تأكيد الاشتراك، وسيظهر رمز العضوية الخاص بك هنا." data-en="Enter your membership number after subscribing, and your membership code will be displayed here.">أدخل رقم العضوية الذي تحصل عليه بعد تأكيد الاشتراك، وسيظهر رمز العضوية الخاص بك هنا.</div>
+      </div>
+    </div>
+    <div class="card" style="max-width:540px">
+      <div id="loginBox">
+        <label for="memberId" data-ar="رقم العضوية" data-en="Membership number">رقم العضوية</label>
+        <input class="field" id="memberId" placeholder="مثال: DKG-1025" data-placeholder-ar="مثال: DKG-1025" data-placeholder-en="Example: DKG-1025">
+        <button class="btn" id="loginBtn" data-ar="دخول" data-en="Log in">دخول</button>
+      </div>
+      <div id="loginMsg" class="notice hidden"></div>
+      <div id="memberCard" class="member-card hidden">
+        <span class="badge" data-ar="تم تسجيل الدخول ✓" data-en="Logged in ✓">تم تسجيل الدخول ✓</span>
+        <h3 data-ar="رمز العضوية الخاص بك:" data-en="Your membership code:">رمز العضوية الخاص بك:</h3>
+        <div class="member-code" id="displayMemberCode">DKG-1025</div>
+        <p id="memberPlanInfo" style="margin:0 0 12px"></p>
+        <div class="member-actions">
+          <button class="btn secondary" id="copyCodeBtn" data-ar="نسخ الرمز" data-en="Copy code">نسخ الرمز</button>
+          <button class="btn secondary" id="logoutBtn" data-ar="تسجيل الخروج" data-en="Log out">تسجيل الخروج</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="recorded">
+    <div class="section-head">
+      <div>
+        <h2 data-ar="٣. الفيديوهات المسجلة" data-en="3. Recorded videos">٣. الفيديوهات المسجلة</h2>
+        <div class="sub" data-ar="شاهد الدروس في الوقت الذي يناسبك." data-en="Watch lessons whenever it suits you.">شاهد الدروس في الوقت الذي يناسبك.</div>
+      </div>
+    </div>
+    <div class="grid" id="videoGrid">
+      <article class="card video" data-title="مقدمة في طلب العلم introduction to seeking knowledge">
+        <div class="video-thumb">▶️</div>
+        <span class="badge" data-ar="درس تمهيدي" data-en="Introductory lesson">درس تمهيدي</span>
+        <h3 data-ar="مقدمة في طلب العلم" data-en="Introduction to seeking knowledge">مقدمة في طلب العلم</h3>
+        <p data-ar="تعرف على أهمية العلم وكيف تبدأ رحلتك التعليمية بخطوات واضحة." data-en="Learn why knowledge matters and how to begin your learning journey.">تعرف على أهمية العلم وكيف تبدأ رحلتك التعليمية بخطوات واضحة.</p>
+        <button class="btn secondary playBtn" data-ar="مشاهدة الفيديو" data-en="Watch video">مشاهدة الفيديو</button>
+      </article>
+      <article class="card video" data-title="آداب التعلم learning manners">
+        <div class="video-thumb">▶️</div>
+        <span class="badge" data-ar="مهارات" data-en="Skills">مهارات</span>
+        <h3 data-ar="آداب التعلم" data-en="Learning manners">آداب التعلم</h3>
+        <p data-ar="أهم الآداب التي تساعد الطالب على الاستفادة من الدروس." data-en="Important habits that help students benefit from lessons.">أهم الآداب التي تساعد الطالب على الاستفادة من الدروس.</p>
+        <button class="btn secondary playBtn" data-ar="مشاهدة الفيديو" data-en="Watch video">مشاهدة الفيديو</button>
+      </article>
+      <article class="card video" data-title="تنظيم الوقت للمذاكرة time management for study">
+        <div class="video-thumb">▶️</div>
+        <span class="badge" data-ar="تطوير الذات" data-en="Personal growth">تطوير الذات</span>
+        <h3 data-ar="تنظيم الوقت للمذاكرة" data-en="Time management for study">تنظيم الوقت للمذاكرة</h3>
+        <p data-ar="طرق عملية لتنظيم وقتك وتحقيق تقدم مستمر في الدراسة." data-en="Practical ways to organize your time and make steady progress.">طرق عملية لتنظيم وقتك وتحقيق تقدم مستمر في الدراسة.</p>
+        <button class="btn secondary playBtn" data-ar="مشاهدة الفيديو" data-en="Watch video">مشاهدة الفيديو</button>
+      </article>
+    </div>
+    <div id="noVideoMsg" class="notice hidden" data-ar="لم يتم العثور على دروس مطابقة لبحثك." data-en="No lessons matched your search.">لم يتم العثور على دروس مطابقة لبحثك.</div>
+  </section>
+
+  <section class="section" id="live">
+    <div class="section-head">
+      <div>
+        <h2 data-ar="٤. الحصص المباشرة (Live)" data-en="4. Live lessons">٤. الحصص المباشرة (Live)</h2>
+        <div class="sub" data-ar="انضم إلى الحصص على الهواء وتفاعل مع الأستاذ." data-en="Join live classes and interact with the teacher.">انضم إلى الحصص على الهواء وتفاعل مع الأستاذ.</div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <span class="badge"><span class="live-dot"></span><span data-ar="جدول الحصص" data-en="Class schedule">جدول الحصص</span></span>
+        <h3 data-ar="الحصة المباشرة القادمة" data-en="Next live lesson">الحصة المباشرة القادمة</h3>
+        <p data-ar="سيتم الإعلان عن موعد الحصة ورابط البث هنا." data-en="The class time and stream link will be announced here.">سيتم الإعلان عن موعد الحصة ورابط البث هنا.</p>
+        <button class="btn" id="liveBtn" data-ar="الدخول إلى البث" data-en="Join live stream">الدخول إلى البث</button>
+        <div id="liveMsg" class="notice hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="support">
+    <div class="section-head">
+      <div>
+        <h2 data-ar="٥. الدعم والتواصل مع الأستاذ" data-en="5. Support and contact the teacher">٥. الدعم والتواصل مع الأستاذ</h2>
+        <div class="sub" data-ar="أرسل سؤالك وسيقوم فريق الدعم بتوجيهه إلى الأستاذ." data-en="Send your question and the support team will forward it to the teacher.">أرسل سؤالك وسيقوم فريق الدعم بتوجيهه إلى الأستاذ.</div>
+      </div>
+    </div>
+    <form class="card" id="supportForm" style="max-width:650px">
+      <label data-ar="الاسم" data-en="Name">الاسم</label>
+      <input class="field" required placeholder="الاسم" data-placeholder-ar="الاسم" data-placeholder-en="Your name">
+      <label data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label>
+      <input class="field" type="email" required placeholder="name@example.com">
+      <label data-ar="سؤالك" data-en="Your question">سؤالك</label>
+      <textarea class="field" rows="4" required placeholder="اكتب سؤالك هنا..." data-placeholder-ar="اكتب سؤالك هنا..." data-placeholder-en="Write your question here..."></textarea>
+      <button class="btn" type="submit" data-ar="إرسال إلى الدعم" data-en="Send to support">إرسال إلى الدعم</button>
+      <div id="supportMsg" class="notice hidden"></div>
+    </form>
+  </section>
+</main>
+
+<div id="videoModal" class="modal-bg hidden" role="dialog" aria-modal="true">
+  <div class="modal">
+    <button class="btn secondary modal-close" id="closeModal">✕</button>
+    <div class="video-thumb" style="height:170px">🎬</div>
+    <h3 id="modalTitle" style="color:var(--deep);margin:0 0 8px"></h3>
+    <p id="modalDesc" style="color:var(--muted);line-height:1.7;margin:0 0 12px"></p>
+    <div class="notice" data-ar="هذا مكان مشغل الفيديو. أضف رابط الفيديو الفعلي (YouTube أو MP4) لكل درس لتفعيل المشاهدة." data-en="Video player placeholder. Add the actual video URL (YouTube or MP4) for each lesson to enable playback.">هذا مكان مشغل الفيديو. أضف رابط الفيديو الفعلي (YouTube أو MP4) لكل درس لتفعيل المشاهدة.</div>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <a href="#subscribe"><span>💳</span><span data-ar="الاشتراك" data-en="Plans">الاشتراك</span></a>
+  <a href="#login"><span>🔑</span><span data-ar="الدخول" data-en="Login">الدخول</span></a>
+  <a href="#recorded"><span>▶️</span><span data-ar="الدروس" data-en="Lessons">الدروس</span></a>
+  <a href="#live"><span>🔴</span><span data-ar="المباشر" data-en="Live">المباشر</span></a>
+  <a href="#support"><span>💬</span><span data-ar="الدعم" data-en="Support">الدعم</span></a>
+</nav>
+
+<footer data-ar="© 2026 منصة الدعاء إلى الخير — نسخة تجريبية" data-en="© 2026 Du'a to Goodness — Demo version">© 2026 منصة الدعاء إلى الخير — نسخة تجريبية</footer>
+
+<script>
+let lang = localStorage.getItem('dkg_lang') || 'ar';
+let memberData = JSON.parse(localStorage.getItem('dkg_member') || 'null');
+let selectedPlan = localStorage.getItem('dkg_plan') || 'SAR';
+let deferredPrompt = null;
+
+const $ = id => document.getElementById(id);
+const t = (ar, en) => lang === 'ar' ? ar : en;
+
+function renderMember(){
+  const loggedIn = !!(memberData && memberData.code);
+  $('loginBox').classList.toggle('hidden', loggedIn);
+  $('memberCard').classList.toggle('hidden', !loggedIn);
+  if (loggedIn){
+    $('displayMemberCode').textContent = memberData.code;
+    $('memberPlanInfo').textContent = t(
+      `حالة الاشتراك: نشط (نسخة تجريبية - ${memberData.currency === 'EGP' ? '250 ج.م' : '50 ر.س'})`,
+      `Status: Active (Demo - ${memberData.currency === 'EGP' ? '250 EGP' : '50 SAR'})`
+    );
+    $('loginMsg').classList.add('hidden');
+  }
+}
+
+function setLang(next){
+  lang = next;
+  localStorage.setItem('dkg_lang', lang);
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = t('الدعاء إلى الخير | منصة تعليمية', "Du'a to Goodness | Learning Platform");
+  document.querySelectorAll('[data-ar]').forEach(el => { el.textContent = el.dataset[lang]; });
+  document.querySelectorAll('[data-placeholder-ar]').forEach(el => {
+    el.placeholder = el.dataset['placeholder' + (lang === 'ar' ? 'Ar' : 'En')];
+  });
+  $('langBtn').textContent = lang === 'ar' ? 'English' : 'العربية';
+  renderMember();
+}
+
+$('langBtn').onclick = () => setLang(lang === 'ar' ? 'en' : 'ar');
+$('logoBtn').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+document.querySelectorAll('.subscribeBtn').forEach(btn => {
+  btn.onclick = () => {
+    selectedPlan = btn.dataset.currency;
+    localStorage.setItem('dkg_plan', selectedPlan);
+    const demoCode = 'DKG-' + Math.floor(1000 + Math.random() * 9000);
+    $('memberId').value = demoCode;
+    const m = $('subMsg');
+    m.classList.remove('hidden');
+    m.textContent = t(
+      `تم اختيار الاشتراك التجريبي (${selectedPlan === 'SAR' ? '50 ر.س' : '250 ج.م'}). رمز العضوية التجريبي الخاص بك هو: ${demoCode} — اضغط "دخول" بالأسفل لإظهار بطاقتك.`,
+      `Demo subscription selected (${selectedPlan === 'SAR' ? '50 SAR' : '250 EGP'}). Your demo code is: ${demoCode} — click "Log in" below to view your card.`
+    );
+    $('login').scrollIntoView({ behavior: 'smooth' });
+  };
+});
+
+$('loginBtn').onclick = () => {
+  const code = $('memberId').value.trim().toUpperCase();
+  const m = $('loginMsg');
+  if (!code){
+    m.classList.remove('hidden');
+    m.textContent = t('يرجى إدخال رقم العضوية.', 'Please enter your membership number.');
+    return;
+  }
+  memberData = { code, currency: selectedPlan };
+  localStorage.setItem('dkg_member', JSON.stringify(memberData));
+  renderMember();
+};
+
+$('copyCodeBtn').onclick = async () => {
+  if (!memberData?.code) return;
+  try {
+    await navigator.clipboard.writeText(memberData.code);
+    $('copyCodeBtn').textContent = t('تم النسخ ✓', 'Copied ✓');
+    setTimeout(() => { $('copyCodeBtn').textContent = t('نسخ الرمز', 'Copy code'); }, 1500);
+  } catch {}
+};
+
+$('logoutBtn').onclick = () => {
+  memberData = null;
+  localStorage.removeItem('dkg_member');
+  $('memberId').value = '';
+  renderMember();
+};
+
+document.querySelectorAll('.playBtn').forEach(b => {
+  b.onclick = () => {
+    const card = b.closest('.video');
+    $('modalTitle').textContent = card.querySelector('h3').textContent;
+    $('modalDesc').textContent = card.querySelector('p').textContent;
+    $('videoModal').classList.remove('hidden');
+  };
+});
+
+$('closeModal').onclick = () => $('videoModal').classList.add('hidden');
+$('videoModal').onclick = e => { if (e.target === $('videoModal')) $('videoModal').classList.add('hidden'); };
+
+$('liveBtn').onclick = () => {
+  const m = $('liveMsg');
+  m.classList.remove('hidden');
+  m.textContent = t('سيظهر رابط البث المباشر هنا عند جدولة الحصة.', 'The live stream link will appear here once a class is scheduled.');
+};
+
+$('supportForm').onsubmit = e => {
+  e.preventDefault();
+  const m = $('supportMsg');
+  m.classList.remove('hidden');
+  m.textContent = t('تم استلام رسالتك في النموذج التجريبي. يلزم ربط خدمة دعم لإرسالها فعليًا.', 'Your message was captured in this demo form. Connect a support service to deliver it.');
+  e.target.reset();
+};
+
+$('searchForm').onsubmit = e => {
+  e.preventDefault();
+  const q = $('searchInput').value.toLowerCase().trim();
+  const cards = [...document.querySelectorAll('.video')];
+  let visible = 0;
+  cards.forEach(c => {
+    const showCard = !q || c.dataset.title.includes(q) || c.innerText.toLowerCase().includes(q);
+    c.classList.toggle('hidden', !showCard);
+    if (showCard) visible++;
+  });
+  $('noVideoMsg').classList.toggle('hidden', visible > 0);
+  $('recorded').scrollIntoView({ behavior: 'smooth' });
+};
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  $('installBtn').classList.remove('hidden');
+});
+$('installBtn').onclick = async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  $('installBtn').classList.add('hidden');
+};
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+
+setLang(lang);
+</script>
+</body>
+</html>
